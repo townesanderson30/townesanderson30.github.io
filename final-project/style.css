@@ -8,6 +8,7 @@
     display: flex;
     justify-content: center;
     background-color: rgb(112, 112, 255);
+    margin: 5px;
 }
 .intro{
     display: flex;
