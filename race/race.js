@@ -1,34 +1,40 @@
-let racerXs = [30, 50, 30, 30, 30, 30 , 30,];
+let racerXs = [30, 30, 30, 30, 30, 30, 30];
 let startY = 50;
 let yStep = 60;
 let finishX = 560;
-let bestX = 0
+let speed = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,50]
 function setup() {
   createCanvas(600, startY + yStep * racerXs.length);
 }
 
 function draw() {
-  bestX = bestDet(racerXs)
   background(240);
-  text(bestX, 10, 10)
+
   line(finishX, 0, finishX, height);
+
   for (let i = 0; i < racerXs.length; i++) {
     let y = startY + yStep * i;
+
     if (racerXs[i] < finishX) {
-      racerXs[i] += random(1, 3);
+      racerXs[i] += random(speed);
     }
+
     circle(racerXs[i], y, 24);
   }
-  
 }
 
+function mouseReleased() {
+  let leader = 0;
+  let last = 0;
 
-function bestDet(list) {
-  let best = 0;
-  for (let i = 0; i < list.length; i++) {
-    if (list[i] > best) {
-      best = list[i];
+  for (let i = 1; i < racerXs.length; i++) {
+    if (racerXs[i] > racerXs[leader]) {
+      leader = i;
+    }
+    if (racerXs[i] < racerXs[last]) {
+      last = i;
     }
   }
-  return best;
+
+  racerXs[leader] = racerXs[last];
 }
