@@ -128,8 +128,8 @@ function drawYouWin(){
     }
 }
 function resetGame(){
-    plX=60;
-    plY=60;
+    plX=50;
+    plY=50;
     coins.length=0;
     coins.push(...startCoins);
 }
