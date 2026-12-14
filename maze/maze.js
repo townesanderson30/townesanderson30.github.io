@@ -45,6 +45,7 @@ function draw() {
         drawCoins();
         collectCoins();
         drawYouWin();
+        resetGame();
     }
 }
 
