@@ -45,7 +45,6 @@ function draw() {
         drawCoins();
         collectCoins();
         drawYouWin();
-        resetGame();
     }
 }
 
@@ -134,7 +133,7 @@ function resetGame(){
     coins.push(...startCoins);
 }
 function keyPressed() {
-    if(key === r){
+    if(key === "r"){
         resetGame();
     }
 }
