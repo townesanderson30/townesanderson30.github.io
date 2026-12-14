@@ -1,9 +1,12 @@
+// lets  the games functions run
 let stage = 0;
+//player information about start location and size
 let plX = 50;
 let plY = 50;
 let plWidth = 20;
 let plHeight = 20;
 
+//coin locations and radius
 const startCoins = [
   { x: 120, y: 50, r: 8 },
   { x: 330, y: 50, r: 8 },
@@ -18,7 +21,7 @@ const startCoins = [
 ];
 
 const coins = [...startCoins];
-
+//wall locations and size
 const walls = [
   { x: 0, y: 0, width: 500, height: 25 },
   { x: 0, y: 475, width: 500, height: 25 },
@@ -39,6 +42,7 @@ function setup() {
 
 function draw() {
     background(220)
+    //checks if stage is 0 will be used for more levles in the future
     if (stage==0) {
         movePlayer();
         maze();
