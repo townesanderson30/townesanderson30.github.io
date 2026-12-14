@@ -1,0 +1,74 @@
+let stage = 0;
+let plX = 50;
+let plY = 50;
+let plWidth = 20;
+let plHeight = 20;
+
+const startCoins = [
+  { x: 120, y: 50, r: 8 },
+  { x: 330, y: 50, r: 8 },
+  { x: 440, y: 150, r: 8 },
+  { x: 340, y: 175, r: 8 },
+  { x: 225, y: 175, r: 8 },
+  { x: 90, y: 200, r: 8 },
+  { x: 60, y: 300, r: 8 },
+  { x: 200, y: 305, r: 8 },
+  { x: 340, y: 305, r: 8 },
+  { x: 250, y: 425, r: 8 },
+];
+const coins = [...startCoins];
+const walls = [
+  { x: 0, y: 0, width: 500, height: 25 },
+  { x: 0, y: 475, width: 500, height: 25 },
+  { x: 0, y: 0, width: 25, height: 500 },
+  { x: 475, y: 0, width: 25, height: 500 },
+  { x: 75, y: 80, width: 125, height: 40 },
+  { x: 250, y: 80, width: 150, height: 40 },
+  { x: 160, y: 100, width: 40, height: 140 },
+  { x: 160, y: 230, width: 240, height: 40 },
+  { x: 100, y: 340, width: 300, height: 40 },
+  { x: 250, y: 100, width: 40, height: 75 },
+  { x: 250, y: 270, width: 40, height: 75 },
+];
+function setup() {
+    createCanvas(500, 500,)
+}
+function draw() {
+    background(220)
+    if (stage==0) {
+        movePlayer();
+        maze();
+        drawCoins();
+    }
+}
+function drawCoins(){
+stroke(0);
+strokeWeight(1.5);
+fill(255,225,0);
+for (let c of coins) {
+    circle( c.x, c.y, c.r*2 );
+}
+}
+
+function movePlayer(){
+    let speed= 5;
+    let newX=plX;
+    let newY=plY;
+
+    if (keyIsDown(LEFT_ARROW)) newX-=speed;
+    if (keyIsDown(RIGHT_ARROW)) newX+=speed;
+    if (keyIsDown(DOWN_ARROW)) newY-=speed;
+    if (keyIsDown(UP_ARROW)) newY+=speed;
+}
+function maze(){
+    background(255);
+    fill(0);
+    noStroke();
+    for (let wall of walls){
+        rect(wall.x, wall.y, wall.width, wall. height);
+    }
+    stroke(0);
+    strokeWeight(2.5);
+    fill(255,0,255);
+    rect(plX,plY,plWidth,plHeight);
+}
