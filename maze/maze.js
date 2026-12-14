@@ -16,7 +16,9 @@ const startCoins = [
   { x: 340, y: 305, r: 8 },
   { x: 250, y: 425, r: 8 },
 ];
+
 const coins = [...startCoins];
+
 const walls = [
   { x: 0, y: 0, width: 500, height: 25 },
   { x: 0, y: 475, width: 500, height: 25 },
@@ -30,9 +32,11 @@ const walls = [
   { x: 250, y: 100, width: 40, height: 75 },
   { x: 250, y: 270, width: 40, height: 75 },
 ];
+
 function setup() {
     createCanvas(500, 500,)
 }
+
 function draw() {
     background(220)
     if (stage==0) {
@@ -41,6 +45,7 @@ function draw() {
         drawCoins();
     }
 }
+
 function drawCoins(){
 stroke(0);
 strokeWeight(1.5);
@@ -50,16 +55,42 @@ for (let c of coins) {
 }
 }
 
+function collectCoins(){
+    // .length is length of array. check from last to first
+for (let i=coins.length-1; i>=0; i--){
+let c=coins[i];
+if (cir)
+}
+}
+
 function movePlayer(){
+    //speed=amount moved newx and new y used for permisions
     let speed= 5;
     let newX=plX;
     let newY=plY;
-
+//arrow key=move 5 pixles
     if (keyIsDown(LEFT_ARROW)) newX-=speed;
     if (keyIsDown(RIGHT_ARROW)) newX+=speed;
-    if (keyIsDown(DOWN_ARROW)) newY-=speed;
-    if (keyIsDown(UP_ARROW)) newY+=speed;
+    if (keyIsDown(DOWN_ARROW)) newY+=speed;
+    if (keyIsDown(UP_ARROW)) newY-=speed;
+//check if would hit ex would the new x position with current y work?
+    if (!hitsMaze(newX,plY)) plX=newX;
+    if (!hitsMaze(plX,newY)) plY=newY;
 }
+
+function hitsMaze(x,y){
+for (let wall of walls){
+    if(
+        x < wall.x +wall.width&&
+        x+plWidth>wall.x &&
+         y< wall.y + wall.height&&
+         y+plWidth>wall.y){
+            return true;
+         }
+        }
+        return false;
+}
+
 function maze(){
     background(255);
     fill(0);
