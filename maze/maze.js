@@ -43,6 +43,8 @@ function draw() {
         movePlayer();
         maze();
         drawCoins();
+        collectCoins();
+        drawYouWin();
     }
 }
 
@@ -54,12 +56,19 @@ for (let c of coins) {
     circle( c.x, c.y, c.r*2 );
 }
 }
-
+function plHitsCoin(cx, cy, r, rx, ry, rw, rh) {
+  let nearestX = constrain(cx, rx, rx + rw);
+  let nearestY = constrain(cy, ry, ry + rh);
+  return dist(cx, cy, nearestX, nearestY) < r;
+}
 function collectCoins(){
     // .length is length of array. check from last to first
 for (let i=coins.length-1; i>=0; i--){
 let c=coins[i];
-if (cir)
+if (plHitsCoin(c.x, c.y, c.r, plX, plY, plWidth, plHeight)){
+    //removes coin from position i
+    coins.splice(i,1);
+}
 }
 }
 
@@ -102,4 +111,29 @@ function maze(){
     strokeWeight(2.5);
     fill(255,0,255);
     rect(plX,plY,plWidth,plHeight);
+}
+function drawYouWin(){
+    if( coins.length===0){
+        noStroke();
+        //see through
+        fill(0,0,0,200);
+        rect(0,0,width,height);
+        fill(0,255,0);
+        textAlign(CENTER, CENTER);
+        textSize(95);
+        text("YOU WIN!",width/2, height/2);
+        textSize(36);
+        text("Click R to restart",width/2, height/2+110);
+    }
+}
+function resetGame(){
+    plX=60;
+    plY=60;
+    coins.length=0;
+    coins.push(...startCoins);
+}
+function keyPressed() {
+    if(key === r){
+        resetGame();
+    }
 }
