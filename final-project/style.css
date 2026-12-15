@@ -13,7 +13,7 @@
 .intro{
     display: flex;
     align-items: center;
-    flex-direction: column;;
+    flex-direction: column;
 }
 p{
     font-size:18px
@@ -23,9 +23,23 @@ p{
 a{
     font-size: 30px;
 }
-img{
+.img{
     min-height: 500px;
     min-width: 500px;
     max-height: 500px;
     max-width: 500px;
+}
+.imgs{
+   display: flex;
+  flex-wrap: wrap;
+  flex-direction: row;
+  justify-content: space-around;
+  align-content: space-around;
+    
+}
+.gameinfo{
+    display: flex;
+  align-items: center;
+  flex-direction: column;
+  max-width: 500px;
 }
