@@ -43,3 +43,12 @@ a{
   flex-direction: column;
   max-width: 500px;
 }
+.comp{
+    min-width: 684px;
+}
+.comp2{
+     transform: rotate(90deg);
+    min-height: 684px;
+    max-height: 684px;
+    
+}
