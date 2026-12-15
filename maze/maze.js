@@ -37,7 +37,8 @@ const walls = [
 ];
 
 function setup() {
-    createCanvas(500, 500,)
+    let c = createCanvas(500, 500,)
+    c.parent("sketch")
 }
 
 function draw() {

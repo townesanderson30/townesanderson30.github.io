@@ -14,7 +14,8 @@ let blueSticker = {
   color: "blue",
 };
 function setup() {
-  createCanvas(600, 300);
+  let c = createCanvas(600, 300);
+  c.parent("sketch")
 }
 function drawAntenna(sticker) {
   push();

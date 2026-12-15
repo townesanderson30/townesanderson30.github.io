@@ -1,5 +1,6 @@
 function setup() {
-  createCanvas(400, 400);
+ let c = createCanvas(400, 400);
+ c.parent("sketch")
 }
 function draw() {
   let dotX = mouseX;

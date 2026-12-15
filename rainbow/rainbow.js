@@ -42,7 +42,8 @@ let yPositions = [
 ];
 let offset = 0;
 function setup() {
-  createCanvas(600, 600);
+  let c = createCanvas(600, 600);
+  c.parent("sketch")
   frameRate(12);
 }
 
